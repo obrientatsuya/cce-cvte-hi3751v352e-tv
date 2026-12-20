@@ -1,6 +1,6 @@
-# CCE SMART_TV (CVTE / HiSilicon Hi3751V352E) — debloat, rework & notes
+# CCE SMART_TV (CVTE / HiSilicon Hi3751V352E) debloat, rework & notes
 
-Everything I did to turn a slow, ad-ridden **CCE SMART_TV** (CVTE board, HiSilicon Hi3751V352E, Android 12, 1 GB RAM / 8 GB flash) into a fast, clean TV — written up so other owners of the same (or a similar CVTE) board can do the same.
+Everything I did to turn a slow, ad-ridden **CCE SMART_TV** (CVTE board, HiSilicon Hi3751V352E, Android 12, 1 GB RAM / 8 GB flash) into a fast, clean TV. Written up so other owners of the same (or a similar CVTE) board can do the same.
 
 > **TL;DR:** hidden CVTE factory menu enables network ADB (root, no auth) → debloat 39 packages → replace the CVTE launcher with **Aerial** (must handle CVTE's `COMMON_HOME` intent, or the TV won't boot) → performance tweaks + two small `/vendor` init services (daily cache trim, auto-kill previous app with Spotify-while-playing exception) → deep storage clean-up → official YouTube is blocked on this uncertified device, so use **SmartTube** (renamed/iconed as "YouTube" inside Aerial).
 
