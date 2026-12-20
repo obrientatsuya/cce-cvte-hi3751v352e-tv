@@ -1,0 +1,6 @@
+# cvte_housekeeping - limpeza automatica de cache (so cache; dados/logins preservados).
+service cvte_housekeeping /system/bin/sh /vendor/bin/cvte_housekeeping.sh
+    class late_start
+    user root
+    group root system
+    seclabel u:r:su:s0

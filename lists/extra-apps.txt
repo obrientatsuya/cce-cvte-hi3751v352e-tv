@@ -1,0 +1,5 @@
+# Apps added after the rework / chosen by the owner (not part of the debloated core)
+# app.orchard.tv (Aerial launcher) is part of the rework itself and is listed in kept-core-packages.txt
+org.smarttube.stable        # SmartTube 32.99s armeabi-v7a (sideloaded; YouTube client)
+org.videolan.vlc            # VLC 3.7.2 (installed from Play Store by the owner)
+com.spotify.tv.android      # Spotify TV 9.2.10.3040 (installed from Play Store by the owner)

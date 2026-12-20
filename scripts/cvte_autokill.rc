@@ -1,0 +1,6 @@
+# cvte_autokill - fecha o app anterior ao trocar de app (force-stop); HOME/sistema ficam.
+service cvte_autokill /system/bin/sh /vendor/bin/cvte_autokill.sh
+    class late_start
+    user root
+    group root system
+    seclabel u:r:su:s0

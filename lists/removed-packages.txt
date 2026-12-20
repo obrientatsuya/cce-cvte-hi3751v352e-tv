@@ -1,0 +1,57 @@
+# Packages removed on CCE SMART_TV (CVTE TP.HV352T.PB753C/D/E, HiSilicon Hi3751V352E, Android 12, build 20240305_115331)
+# 39 packages, 2026-12-20. Restore any of them with: adb shell cmd package install-existing <package>
+# Note: com.spotify.tv.android, org.videolan.vlc and com.google.android.youtube.tv were reinstalled later
+#       by the owner from Play Store (or replaced by SmartTube); see README section 8.
+
+# --- Screen sharing / casting / phone remote ---
+com.cvte.dssshare.dlna                    # DLNA share daemon
+com.maxhub.screenshare.server.tv          # MaxHub screen-share server (background, ~44 MB)
+com.screenshare.platform                  # "ShareServer" casting service (~31 MB)
+com.hisilicon.miracast                    # Miracast receiver
+com.stark.bytelloremoteserver             # phone remote/share WebSocket server (port 8125)
+com.google.android.apps.mediashell        # Chromecast built-in receiver
+com.flare.hubtv                           # ad-supported HubTV/Seraphic content app
+
+# --- Ads, telemetry, OEM content/portals ---
+com.cvte.industries                       # push messenger + AdReceiver
+com.cvte.tv.pictorial                     # ad screensaver
+com.cvte.tv.weather                       # stock weather widget
+com.cvte.tv.steward                       # "cleaner" with scheduled optimisation
+com.seraphic.openinet.cvte                # ad portal/browser
+com.stark.store                           # CVTE/Stark app store
+com.cvte.tv.ucservice                     # TvAuthService / TvUcBlockService (background, ~24 MB)
+
+# --- OEM media / tools / updater ---
+com.hisilicon.higallery                   # gallery / USB file browser
+com.cvte.tv.media                         # built-in USB media player
+com.cvte.tv.systemupgrade                 # OTA updater
+com.cvte.factory.at                       # factory auto-test job (dormant)
+com.cvte.license.at                       # factory licence info (dormant)
+com.cvte.tv.tools                         # factory tools (TModeService, TvLabAgingService)
+
+# --- Stock launcher (only after Aerial was verified as home) ---
+com.cvte.tv.launcher.space                # CVTE LauncherSpace4 (factory APK in /vendor kept, uninstalled for user 0)
+com.cvte.tv.launcher.space.skin           # launcher skin
+
+# --- Preloaded third-party (reinstall from Play Store if wanted) ---
+com.spotify.tv.android
+com.google.android.youtube.tv
+org.videolan.vlc
+com.amazon.amazonvideo.livingroom
+
+# --- Google extras ---
+com.google.android.feedback
+com.google.android.gms.location.history
+com.google.android.onetimeinitializer
+com.google.android.partnersetup
+com.google.android.apps.restore
+
+# --- AOSP dead weight for a TV ---
+com.android.traceur
+com.android.cellbroadcastreceiver
+com.android.cellbroadcastservice
+com.android.cameraextensions
+com.android.companiondevicemanager
+com.android.bluetoothmidiservice
+com.android.dynsystem
+com.android.onetimeinitializer
