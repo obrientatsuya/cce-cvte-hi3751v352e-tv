@@ -329,6 +329,28 @@ Warning: an app you installed from Play Store can be reinstalled silently if Pla
 - **Jellyfin** 0.20.2 and **Stremio** 1.14.1 work as installed; **VLC** 3.7.2 and **Spotify TV** 9.2.10.3040 were reinstalled by the owner from Play Store after the debloat (they are not part of the debloated core list).
 - Play Store is old (33.9.15) but works; GMS auto-updated to 26.48.32.
 
+### Playing videos from a USB drive (VLC storage permission)
+
+The stock CVTE USB file browser and media player (`com.hisilicon.higallery`, `com.cvte.tv.media`) were removed in the debloat, so VLC is the player for pen drives. On Android 12, VLC installed from Play Store starts with **no storage permission**: it lists the USB drive's folders (mounted at `/storage/sda1`, vfat, check with `sm list-volumes all`) but every folder shows *"No media files found"*. Grant "all files access" and the legacy storage permissions:
+
+```bash
+adb shell appops set org.videolan.vlc MANAGE_EXTERNAL_STORAGE allow
+adb shell pm grant org.videolan.vlc android.permission.READ_EXTERNAL_STORAGE
+adb shell pm grant org.videolan.vlc android.permission.WRITE_EXTERNAL_STORAGE
+adb shell cmd activity force-stop org.videolan.vlc   # reopen VLC afterwards
+```
+
+The next time VLC opens it detects the USB volume and asks to add it to its media library (answer yes). Playback can be checked directly without the remote:
+
+```bash
+adb shell am start -a android.intent.action.VIEW -t video/x-msvideo -p org.videolan.vlc \
+  -d "file:///storage/sda1/FOLDER/EPISODE.avi"     # URL-encode spaces and accents in the path
+```
+
+In VLC use the **Browse** ("Navegação") tab: `sda1 → folder → episode`. The library "Video" tab can stay at 0 videos until its scan finishes; folder browsing works immediately. Tested with AVI episodes (`video/x-msvideo`) playing through MediaCodec on the Hi3751V352E.
+
+---
+
 ## 9. Security: network ADB has no authentication
 
 With `ADB ENABLE = ON`, `adbd` listens on `0.0.0.0:5555` with **no authorization** and `adb root` succeeds directly. It is not reachable from the internet (only your LAN), but **any device on the same Wi-Fi/LAN** (guests, IoT, a compromised PC/phone) can take root on the TV. Turn it **OFF** when you are done:
